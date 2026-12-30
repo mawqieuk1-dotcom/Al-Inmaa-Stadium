@@ -20,6 +20,16 @@ let ads;const flags=new X.Obj();X.scene.add(flags);
 /* الأداء */
 let lite=false;try{const v=localStorage.getItem('lite');lite=v===null?(innerWidth<700&&((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4)):v=='1'}catch{}
 const ratio=()=>{X.ren.setPixelRatio(Math.min(devicePixelRatio,lite?1:innerWidth<700?1.25:1.5));dispatchEvent(new Event('resize'))};ratio();
+/* ===== دقة ديناميكية أثناء تحريك الكاميرا ===== */
+let dynS=1,dynT=0;
+const setPR=s=>{dynS=s;X.ren.setPixelRatio(Math.min(devicePixelRatio,lite?1:innerWidth<700?1.25:1.5)*s)};
+const cvEl=X.ren.domElement;
+const busy=()=>{if(dynS!==0.7)setPR(0.7);clearTimeout(dynT);dynT=setTimeout(()=>setPR(1),350)};
+cvEl.addEventListener('pointerdown',busy,{passive:true});
+cvEl.addEventListener('pointermove',e=>{if(e.buttons)busy()},{passive:true});
+cvEl.addEventListener('wheel',busy,{passive:true});
+cvEl.addEventListener('touchmove',busy,{passive:true});
+
 let last=0;(function loop(t){requestAnimationFrame(loop);if(t-last<(lite?66:33))return;last=t;uT.value=t/1000;uH.value+=(hype-uH.value)*.04;
  arms.visible=body.visible&&!lite;flags.visible=body.visible&&!lite&&X.mode()!='block'&&!String(X.f.state).startsWith('tifo');if(body.visible){arms.instanceColor=body.instanceColor;if(!lite&&(hype||uH.value>.02)){if(ads)ads.offset.x=t/20000%1,ads.wrapS=1000;X.poke()}}
 })(0);
