@@ -114,3 +114,12 @@ body.nopanel #panel{display:none!important}
   header button{padding:4px 7px!important;gap:3px}
   header button::before{font-size:10px!important;margin:0!important}
 }
+
+/* ===== الجوال: نفس شكل الكمبيوتر (لوحة جانبية، ملعب كامل، تذييل واضح) ===== */
+@media(max-width:700px){
+  #panel{top:140px!important;bottom:auto!important;inset-inline-start:8px!important;inset-inline-end:auto!important;width:min(250px,62vw)!important;max-height:calc(100dvh - 176px)!important;padding:12px!important;gap:8px!important;border-radius:14px!important}
+  #panel h2,#panel .ttl{font-size:20px!important}
+  #panel button,#panel .sec{font-size:12px!important}
+  #tcard{top:140px!important}
+  .demo{font-size:11px!important;line-height:1.5}
+}
